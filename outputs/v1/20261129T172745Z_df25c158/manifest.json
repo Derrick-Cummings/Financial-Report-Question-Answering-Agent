@@ -1,0 +1,29 @@
+{
+  "run_id": "20261129T172745Z_df25c158",
+  "version": "v1",
+  "split": "development",
+  "dataset_sha256": "613647dcaad941c721311871fdfc5c0c0815048b7dba3980f7f277b3f16c5e82",
+  "seed": 42,
+  "batch_number": null,
+  "model_config": {
+    "model_name": "claude-opus-5-5",
+    "thinking": "adaptive",
+    "max_iterations": "6",
+    "workflow_revision": "v1-baseline"
+  },
+  "task_ids": [
+    "finqa_c7b90692be96b59e871270f2",
+    "finqa_2426ef6af61be51c2fb5bad8",
+    "finqa_082f11e7e7bcee1f1121786e",
+    "finqa_e9d4556335f5b6572d9d5b85",
+    "finqa_588968fe9538bb125b3758c3",
+    "finqa_4fb7bbe66f7223e99b38909c",
+    "finqa_482167c624ac019468222b58",
+    "finqa_2c4ae156c3de8735d369220e",
+    "finqa_e8768e29828cbe2fe12641ad",
+    "finqa_211b00fa179d374c2603805b"
+  ],
+  "dry_run": false,
+  "timeout": 120,
+  "delay": 1
+}

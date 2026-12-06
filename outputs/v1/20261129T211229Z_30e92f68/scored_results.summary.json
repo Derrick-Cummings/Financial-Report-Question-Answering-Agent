@@ -1,0 +1,21 @@
+{
+  "policy": "project-v1.0",
+  "source": "webhook_predictions",
+  "split": "development",
+  "selected": 100,
+  "attempted": 100,
+  "not_attempted": 0,
+  "gold_sha256": "bfb8bac4d98b9e4a82e7790b67d30fc22b36f9868a116e8dc1ba6fad08443411",
+  "gold_conflicts": 20,
+  "calculator_match": {
+    "True": 73,
+    "False": 27
+  },
+  "calculator_match_confirmed_fraction": 0.73,
+  "final_answer_match": {
+    "None": 36,
+    "True": 52,
+    "False": 12
+  },
+  "final_answer_match_confirmed_fraction": 0.52
+}
