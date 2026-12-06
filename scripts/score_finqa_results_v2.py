@@ -87,10 +87,23 @@ def telemetry(e):
     if not e or e.get('status')!='success':return {}
     rd=e.get('data',{}).get('resultData',{}).get('runData',{})
     if not rd:return {}
-    calls=rd.get('calculator',[]); models=rd.get('Anthropic Chat Model',[])
+    # V1 node names: 'calculator', 'Anthropic Chat Model'.
+    # V2 node names: 'Solver Calculator' (+ 'Reviewer Calculator'), and one chat model per agent.
+    extra={}
+    if 'Solver Calculator' in rd or 'Solver Chat Model' in rd:
+        all_solver_calls=rd.get('Solver Calculator',[])
+        # Score the Solver's final attempt only (V2 may retry once); earlier attempts are kept as counts.
+        run_of=lambda r: max([s.get('previousNodeRun',0) for s in (r.get('source') or []) if isinstance(s,dict)] or [0])
+        last=max([run_of(r) for r in all_solver_calls] or [0])
+        calls=[r for r in all_solver_calls if run_of(r)==last]
+        per_agent={n:rd.get(n,[]) for n in ('Solver Chat Model','Reviewer Chat Model','Formatter Chat Model')}
+        models=[r for runs in per_agent.values() for r in runs]
+        extra=dict(solver_calculator_calls_all_attempts=len(all_solver_calls),reviewer_calculator_calls=len(rd.get('Reviewer Calculator',[])),solver_model_calls=len(per_agent['Solver Chat Model']),reviewer_model_calls=len(per_agent['Reviewer Chat Model']),formatter_model_calls=len(per_agent['Formatter Chat Model']))
+    else:
+        calls=rd.get('calculator',[]); models=rd.get('Anthropic Chat Model',[])
     usage=[j.get('tokenUsage') for r in models for j in items(r,'ai_languageModel')]
     complete=bool(models) and len(usage)==len(models) and all(isinstance(u,dict) and all(isinstance(u.get(k),int) for k in ('promptTokens','completionTokens')) for u in usage)
-    return dict(calculator_calls=len(calls),calculator_invoked=bool(calls),calculator_inputs=json.dumps([j.get('input') for r in calls for j in items(r,'ai_tool','inputOverride')]),calculator_outputs=json.dumps([j.get('response') for r in calls for j in items(r,'ai_tool')]),model_calls=len(models),input_tokens=sum(u['promptTokens'] for u in usage) if complete else None,output_tokens=sum(u['completionTokens'] for u in usage) if complete else None)
+    return dict(calculator_calls=len(calls),calculator_invoked=bool(calls),calculator_inputs=json.dumps([j.get('input') for r in calls for j in items(r,'ai_tool','inputOverride')]),calculator_outputs=json.dumps([j.get('response') for r in calls for j in items(r,'ai_tool')]),model_calls=len(models),input_tokens=sum(u['promptTokens'] for u in usage) if complete else None,output_tokens=sum(u['completionTokens'] for u in usage) if complete else None,**extra)
 def loadlines(p):return [json.loads(l) for l in p.read_text(encoding='utf-8-sig').splitlines() if l.strip()]
 def main():
     a=argparse.ArgumentParser(description=__doc__);a.add_argument('predictions',type=Path,nargs='?');a.add_argument('--executions',type=Path);a.add_argument('--gold',type=Path);a.add_argument('--tasks',type=Path);a.add_argument('--split',choices=['development','holdout'],default='development');a.add_argument('--allow-holdout',action='store_true');a.add_argument('--out',type=Path);a=a.parse_args()
@@ -102,7 +115,7 @@ def main():
         with zipfile.ZipFile(ROOT/'data/raw/finqa_dataset.zip') as z:raw=z.read(next(n for n in z.namelist() if Path(n).name=='train_gold.json'))
     gold=json.loads(raw); ex=a.executions or (a.predictions.parent/'execution_details.jsonl' if a.predictions else None); logs=loadlines(ex) if ex and ex.exists() else []; em={str(r['n8n_execution_id']):r for r in logs if r.get('n8n_execution_id') is not None}
     if a.predictions:
-        manifest=json.loads((a.predictions.parent/'manifest.json').read_text()); assert manifest['split']==a.split and manifest['dataset_sha256']==hashlib.sha256(tp.read_bytes()).hexdigest(),'Manifest mismatch'; records=loadlines(a.predictions); planned=manifest['task_ids']
+        manifest=json.loads((a.predictions.parent/'manifest.json').read_text()); assert manifest['split']==a.split and manifest['dataset_sha256'] in {hashlib.sha256(b).hexdigest() for b in (tp.read_bytes(), tp.read_bytes().replace(b'\r\n',b'\n'), tp.read_bytes().replace(b'\r\n',b'\n').replace(b'\n',b'\r\n'))},'Manifest mismatch'; records=loadlines(a.predictions); planned=manifest['task_ids']
     else:
         records=[];planned=[]
         for l in logs:

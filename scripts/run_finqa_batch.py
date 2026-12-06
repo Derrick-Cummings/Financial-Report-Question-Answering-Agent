@@ -37,6 +37,13 @@ def load_tasks(path):
         tasks[tid] = task
     return tasks, hashlib.sha256(raw).hexdigest()
 
+def same_content_digests(path):
+    """SHA-256 of the task file as stored and with the other line-ending convention.
+    Windows (CRLF) and Mac/Linux (LF) checkouts of the same file hash differently."""
+    raw = path.read_bytes()
+    lf = raw.replace(b'\r\n', b'\n')
+    return {hashlib.sha256(raw).hexdigest(), hashlib.sha256(lf).hexdigest(), hashlib.sha256(lf.replace(b'\n', b'\r\n')).hexdigest()}
+
 def load_report_groups():
     with zipfile.ZipFile(ROOT / 'data/raw/finqa_dataset.zip') as z:
         names = [n for n in z.namelist() if Path(n).name == 'FinQA_Training_Report_Groups.csv']
@@ -83,7 +90,7 @@ def main():
         obj = json.loads(args.ids_file.read_text(encoding='utf-8'))
         if isinstance(obj, dict):
             if obj.get('split', args.split) != args.split: p.error('Manifest split mismatch')
-            if obj.get('dataset_sha256') != digest: p.error('Dataset differs from previous manifest')
+            if obj.get('dataset_sha256') not in same_content_digests(ROOT / 'data/splits' / (args.split + '_tasks.json')): p.error('Dataset differs from previous manifest')
             batch_number = obj.get('batch_number')
             selection_seed = obj.get('seed')
             obj = obj.get('task_ids')
