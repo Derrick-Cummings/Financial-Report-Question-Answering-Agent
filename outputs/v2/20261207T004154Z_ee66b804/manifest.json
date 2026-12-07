@@ -1,0 +1,28 @@
+{
+  "run_id": "20261207T004154Z_ee66b804",
+  "version": "v2",
+  "split": "development",
+  "dataset_sha256": "14e6a82c5f61ce075652ffc8b8b8fb910b706375c906d71ff97824f46e2fa938",
+  "seed": 42,
+  "batch_number": null,
+  "model_config": {
+    "model_name": null,
+    "thinking": null,
+    "max_iterations": null,
+    "workflow_revision": null
+  },
+  "task_ids": [
+    "finqa_f9fc59c5366cce4e02daa0bd",
+    "finqa_a85d5797e3e163f0ec594c2e",
+    "finqa_1c89e9f0f7260019f7a74388",
+    "finqa_18ec2a9500cde20cf982fd3c",
+    "finqa_1c58f127c17b31eb2e0a6c6c",
+    "finqa_1b43c1910091ba1341beebeb",
+    "finqa_62e378afdc41c52eed7dd98a",
+    "finqa_28fb2773e7b921e42d6fc432",
+    "finqa_6d10ed6b80646b5b5a922b98"
+  ],
+  "dry_run": false,
+  "timeout": 300.0,
+  "delay": 1
+}

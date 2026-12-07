@@ -1,0 +1,8 @@
+{
+  "selected": 100,
+  "attempted": 100,
+  "counts": {
+    "valid_output": 93,
+    "request_error": 7
+  }
+}
