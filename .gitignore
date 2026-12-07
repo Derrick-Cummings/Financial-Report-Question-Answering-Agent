@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Python temporary files
+__pycache__/
+*.pyc
+*.pyo
+
+# Local environments
+.venv/
+venv/
+
+# Credentials and environment variables
+.env
+.env.*
+!.env.example
+
+# Independent evaluation results
+outputs/external/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Temporary Office files
+~$*
