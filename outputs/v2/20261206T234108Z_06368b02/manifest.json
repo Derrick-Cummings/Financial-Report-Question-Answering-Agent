@@ -1,0 +1,20 @@
+{
+  "run_id": "20261206T234108Z_06368b02",
+  "version": "v2",
+  "split": "development",
+  "dataset_sha256": "613647dcaad941c721311871fdfc5c0c0815048b7dba3980f7f277b3f16c5e82",
+  "seed": 42,
+  "batch_number": null,
+  "model_config": {
+    "model_name": null,
+    "thinking": null,
+    "max_iterations": null,
+    "workflow_revision": null
+  },
+  "task_ids": [
+    "finqa_774e1f79d243b06cb144f602"
+  ],
+  "dry_run": false,
+  "timeout": 300.0,
+  "delay": 1
+}
