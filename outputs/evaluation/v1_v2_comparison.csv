@@ -1,0 +1,44 @@
+﻿metric,v1,v2,change_v2_minus_v1,note
+questions,500,500,0,
+automated_correct,265,366,101,
+automated_incorrect,77,104,27,
+automated_unresolved,158,29,-129,
+automated_invalid,0,1,1,
+automated_accuracy_pct,53.0,73.2,20.2,Percentage changes are percentage points
+adjudicated_correct,265,366,101,
+adjudicated_incorrect,77,104,27,
+adjudicated_unresolved,158,29,-129,
+adjudicated_invalid,0,1,1,
+adjudicated_accuracy_pct,53.0,73.2,20.2,Percentage changes are percentage points
+calculator_true,392,391,-1,
+calculator_false,101,101,0,
+calculator_unknown,7,8,1,
+calculator_pct,78.4,78.2,-0.2,Percentage changes are percentage points
+format_true,301,471,170,
+format_false,182,28,-154,
+format_unknown,17,1,-16,
+format_pct,60.2,94.2,34.0,Percentage changes are percentage points
+manual_review_true,240,145,-95,
+manual_review_false,260,355,95,
+manual_review_unknown,0,0,0,
+manual_review_pct,48.0,29.0,-19.0,Percentage changes are percentage points
+calculator_accuracy_determinate_pct,79.5131845841785,79.47154471544715,-0.04164,Percentage changes are percentage points
+runtime_records,500,500,0,
+total_recorded_runtime_seconds,2792.146,6873.614,4081.468,"Recorded runtime sum, not wall-clock batch duration"
+average_runtime_seconds,5.5842920000000005,13.747228,8.162936,
+automated_unresolved_pct,31.6,5.8,-25.8,Percentage changes are percentage points
+adjudicated_unresolved_pct,31.6,5.8,-25.8,Percentage changes are percentage points
+benchmark_gap_automated_pp,-21.0,-0.7999999999999972,20.2,
+benchmark_gap_adjudicated_pp,-21.0,-0.7999999999999972,20.2,
+unexpected_policy_rows,0,0,0,
+input_tokens_records,500,499,-1,
+average_input_tokens,5121.558,17487.062124248496,12365.504124,
+output_tokens_records,500,499,-1,
+average_output_tokens,391.592,1065.885771543086,674.293772,
+manual_review_applied,False,False,,
+automated_fixes,,,10,Paired task transition count
+automated_regressions,,,3,Paired task transition count
+automated_newly_confirmed,,,94,Paired task transition count
+adjudicated_fixes,,,10,Paired task transition count
+adjudicated_regressions,,,3,Paired task transition count
+adjudicated_newly_confirmed,,,94,Paired task transition count

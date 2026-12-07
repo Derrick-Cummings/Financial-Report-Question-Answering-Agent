@@ -1,0 +1,57 @@
+{
+  "policy": "project-v2.0",
+  "source": "webhook_predictions",
+  "split": "holdout",
+  "selected": 100,
+  "attempted": 100,
+  "not_attempted": 0,
+  "gold_sha256": "bfb8bac4d98b9e4a82e7790b67d30fc22b36f9868a116e8dc1ba6fad08443411",
+  "gold_conflicts": 18,
+  "calculator_match": {
+    "False": 27,
+    "True": 70,
+    "None": 3
+  },
+  "calculator_match_confirmed_fraction": 0.7,
+  "final_answer_match": {
+    "False": 22,
+    "True": 67,
+    "None": 11
+  },
+  "final_answer_match_confirmed_fraction": 0.67,
+  "format_compliance": {
+    "True": 97,
+    "False": 3
+  },
+  "format_compliance_confirmed_fraction": 0.97,
+  "tool_reference_match": {
+    "False": 25,
+    "True": 70,
+    "None": 5
+  },
+  "tool_reference_match_confirmed_fraction": 0.7,
+  "tool_reported_match": {
+    "True": 98,
+    "None": 2
+  },
+  "tool_reported_match_confirmed_fraction": 0.98,
+  "calculator_final_consistency": {
+    "False": 13,
+    "True": 73,
+    "None": 14
+  },
+  "calculator_final_consistency_confirmed_fraction": 0.73,
+  "calculator_invoked": {
+    "True": 100
+  },
+  "calculator_invoked_confirmed_fraction": 1.0,
+  "evaluation_metrics": {
+    "calculator_match_confirmed_fraction_pct": 70.0,
+    "final_answer_match_confirmed_fraction_pct": 67.0,
+    "format_compliance_confirmed_fraction_pct": 97.0,
+    "tool_reference_match_confirmed_fraction_pct": 70.0,
+    "tool_reported_match_confirmed_fraction_pct": 98.0,
+    "calculator_final_consistency_confirmed_fraction_pct": 73.0,
+    "calculator_invoked_confirmed_fraction_pct": 100.0
+  }
+}
